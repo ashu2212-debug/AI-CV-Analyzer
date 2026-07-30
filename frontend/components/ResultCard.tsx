@@ -38,7 +38,6 @@ const item = {
     scale: 1,
     transition: {
       duration: 0.55,
-      ease: "easeOut",
     },
   },
 };
@@ -54,33 +53,24 @@ export default function ResultCard({
       className="mt-14 space-y-8"
     >
       {/* ATS Score */}
-
       <motion.div variants={item}>
         <ScoreCard score={result.score} />
       </motion.div>
 
       {/* Score Breakdown */}
-
       {result.score_breakdown && (
         <motion.div variants={item}>
-          <ScoreBreakdown
-            breakdown={result.score_breakdown}
-          />
+          <ScoreBreakdown breakdown={result.score_breakdown} />
         </motion.div>
       )}
 
       {/* Summary */}
-
       <motion.div variants={item}>
-        <SummaryCard
-          summary={result.summary}
-        />
+        <SummaryCard summary={result.summary} />
       </motion.div>
 
       {/* Skills */}
-
       <div className="grid lg:grid-cols-2 gap-8">
-
         <motion.div variants={item}>
           <SkillsList
             title="✅ Detected Skills"
@@ -94,13 +84,10 @@ export default function ResultCard({
             skills={result.missing_skills}
           />
         </motion.div>
-
       </div>
 
       {/* Strengths & Weaknesses */}
-
       <div className="grid lg:grid-cols-2 gap-8">
-
         <motion.div variants={item}>
           <StrengthWeakness
             title="💪 Strengths"
@@ -114,30 +101,21 @@ export default function ResultCard({
             items={result.weaknesses}
           />
         </motion.div>
-
       </div>
 
       {/* Suggestions */}
-
       <motion.div variants={item}>
-        <Suggestions
-          suggestions={result.suggestions}
-        />
+        <Suggestions suggestions={result.suggestions} />
       </motion.div>
 
-      {/* AI Services */}
-
-      {result.recommendations &&
-        result.recommendations.length > 0 && (
-
-          <motion.div variants={item}>
-            <RecommendationCard
-              recommendations={result.recommendations}
-            />
-          </motion.div>
-
+      {/* AI Recommendations */}
+      {result.recommendations?.length > 0 && (
+        <motion.div variants={item}>
+          <RecommendationCard
+            recommendations={result.recommendations}
+          />
+        </motion.div>
       )}
-
     </motion.div>
   );
 }
