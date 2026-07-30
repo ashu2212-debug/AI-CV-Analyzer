@@ -11,10 +11,17 @@ from app.config import UPLOAD_FOLDER
 
 app = FastAPI(title="AI CV Analyzer")
 
+# ==========================
 # CORS Configuration
+# ==========================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://ai-cv-analyzer-sandy.vercel.app",
+        "https://ai-cv-analyzer-q7n5o7xjh-ashu-projects1.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,21 +66,19 @@ async def analyze(
     print("=" * 60)
 
     if github_data:
-
         resume_text += f"""
 
-    GitHub Profile
+GitHub Profile
 
-    Name: {github_data['name']}
-    Bio: {github_data['bio']}
-    Repositories: {github_data['public_repos']}
-    Followers: {github_data['followers']}
-    Following: {github_data['following']}
-    Location: {github_data['location']}
+Name: {github_data['name']}
+Bio: {github_data['bio']}
+Repositories: {github_data['public_repos']}
+Followers: {github_data['followers']}
+Following: {github_data['following']}
+Location: {github_data['location']}
 
-    """
+"""
 
-    # Extra profile information
     extra_context = f"""
 
 LinkedIn Profile:
@@ -93,7 +98,9 @@ Power BI:
     result = analyze_with_gemini(
         resume_text + extra_context
     )
+
     result["github"] = github_data
+
     print(result)
 
     return result
